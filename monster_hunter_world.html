@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Monster Hunter Utilities</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <nav>
+      <img src="./media/logo.svg" alt="" class="logo" />
+      <ul>
+        <li><a href="./monster_hunter_world.html">MH:World</a></li>
+        <li><a href="#">MH:Rise</a></li>
+        <li><a href="#">MH:Wilds</a></li>
+      </ul>
+    </nav>
+    <nav>
+      <ul>
+        <li><button>Builder</button></li>
+        <li><button>Generator</button></li>
+        <li><button>Equipment Box</button></li>
+        <li><a href="./index.html">Main Page</a></li>
+      </ul>
+    </nav>
+    <div class="Title">
+      <h1>Builder</h1>
+    </div>
+    <section class="app">
+      <div class="left appContainer">
+        <div class="top">
+          <h2>Skills</h2>
+        </div>
+        <details class="accordionTab" open>
+          <summary class="tabTop">
+            <span>Equipment Skills</span>
+            <img src="./media/nav-arrow-up.svg" alt="" />
+          </summary>
+          <div class="tabBottom">
+            <ul>
+              None
+            </ul>
+          </div>
+        </details>
+        <details class="accordionTab" open>
+          <summary class="tabTop">
+            <span>Set Bonus Skills</span>
+            <img src="./media/nav-arrow-up.svg" alt="" />
+          </summary>
+          <div class="tabBottom">
+            <ul>
+              None
+            </ul>
+          </div>
+        </details>
+        <details class="accordionTab" open>
+          <summary class="tabTop">
+            <span>Group Skills</span>
+            <img src="./media/nav-arrow-up.svg" alt="" />
+          </summary>
+          <div class="tabBottom">
+            <ul>
+              None
+            </ul>
+          </div>
+        </details>
+      </div>
+      <div class="middle appContainer">
+        <div class="top">
+          <h2>Gear</h2>
+        </div>
+        <div class="singleTab">
+          <button id="weapon">
+            <img src="./media/greatSword.png" alt="" />
+            <span>Weapon</span>
+          </button>
+        </div>
+        <div class="singleTab">
+          <button id="head">
+            <img src="./media/head-icon.png" alt="" />
+            <span>Head</span>
+          </button>
+        </div>
+        <div class="singleTab">
+          <button id="chest">
+            <img src="./media/chest-icon.png" alt="" />
+            <span>Chest</span>
+          </button>
+        </div>
+        <div class="singleTab">
+          <button id="arms">
+            <img src="./media/arms-icon.png" alt="" />
+            <span>Arms</span>
+          </button>
+        </div>
+        <div class="singleTab">
+          <button id="waist">
+            <img src="./media/waist-icon.png" alt="" />
+            <span>Waist</span>
+          </button>
+        </div>
+        <div class="singleTab">
+          <button id="legs">
+            <img src="./media/legs-icon.png" alt="" />
+            <span>Legs</span>
+          </button>
+        </div>
+        <div class="singleTab">
+          <button id="charm">
+            <img src="./media/charm-icon.png" alt="" />
+            <span>Charm</span>
+          </button>
+        </div>
+      </div>
+      <div class="right appContainer">
+        <div class="top">
+          <h2>Stats</h2>
+        </div>
+        <details class="accordionTab" open>
+          <summary class="tabTop">
+            <span>Attack</span>
+            <img src="./media/nav-arrow-up.svg" alt="" />
+          </summary>
+          <div class="tabBottom">
+            <div class="stat">
+              <img src="./media/nav-arrow-up.svg" />
+              <span>Effective Raw</span>
+              <span class="leftMargin">0.00</span>
+            </div>
+            <div class="stat">
+              <img src="./media/nav-arrow-up.svg" />
+              <span>Raw</span>
+              <span class="leftMargin">0.00</span>
+            </div>
+            <div class="stat">
+              <img src="./media/nav-arrow-up.svg" />
+              <span>Affinity</span>
+              <span class="leftMargin">0.00</span>
+            </div>
+            <div class="stat">
+              <img src="./media/nav-arrow-up.svg" />
+              <span>Element</span>
+              <span class="leftMargin">0.00</span>
+            </div>
+          </div>
+        </details>
+        <details class="accordionTab" open>
+          <summary class="tabTop">
+            <span>Defense</span>
+            <img src="./media/nav-arrow-up.svg" alt="" />
+          </summary>
+          <div class="tabBottom">
+            <div class="stat">
+              <img src="./media/nav-arrow-up.svg" />
+              <span>Defense</span>
+              <span class="leftMargin">0.00</span>
+            </div>
+            <div class="stat">
+              <img src="./media/nav-arrow-up.svg" />
+              <span>Fire Res</span>
+              <span class="leftMargin">0.00</span>
+            </div>
+            <div class="stat">
+              <img src="./media/nav-arrow-up.svg" />
+              <span>Water Res</span>
+              <span class="leftMargin">0.00</span>
+            </div>
+            <div class="stat">
+              <img src="./media/nav-arrow-up.svg" />
+              <span>Thunder Res</span>
+              <span class="leftMargin">0.00</span>
+            </div>
+            <div class="stat">
+              <img src="./media/nav-arrow-up.svg" />
+              <span>Ice Res</span>
+              <span class="leftMargin">0.00</span>
+            </div>
+            <div class="stat">
+              <img src="./media/nav-arrow-up.svg" />
+              <span>Dragon Res</span>
+              <span class="leftMargin">0.00</span>
+            </div>
+          </div>
+        </details>
+      </div>
+    </section>
+    <dialog class="gearMenu">
+      <h2>Select Head</h2>
+      <button class="dialogExit">x</button>
+      <input placeholder="Search names, skills, monster" />
+      <div class="slots">
+        <button><img src="./media/head-icon.png" /></button>
+        <button><img src="./media/chest-icon.png" /></button>
+        <button><img src="./media/arms-icon.png" /></button>
+        <button><img src="./media/waist-icon.png" /></button>
+        <button><img src="./media/legs-icon.png" /></button>
+        <button><img src="./media/charm-icon.png" /></button>
+      </div>
+      <div class="sortButtons">
+        <button id="statDef">DEF</button>
+        <button id="statFire">FIR</button>
+        <button id="statWater">WAT</button>
+        <button id="statThunder">THU</button>
+        <button id="statIce">ICE</button>
+        <button id="statDragon">DRA</button>
+        <button id="statSlots">SLOT</button>
+      </div>
+      <div class="armorTab" hidden>
+        <div class="armorTop">
+          <div class="armorTopLeft">
+            <span>Dragonhead β +</span>
+          </div>
+          <div class="armorTopRight">
+            <img src="./media/nav-arrow-up.svg" />
+            <img src="./media/nav-arrow-up.svg" />
+            <img src="./media/nav-arrow-up.svg" />
+            <span class="armorType">Head</span>
+            <span class="armorRarity">Rarity 12</span>
+          </div>
+        </div>
+        <div class="armorBottom">
+          <div class="armorStat">
+            <img class="armorStatIcon" src="./media/arms-icon.png" />
+            <span class="armorStatValue">180 | 198 | 218</span>
+          </div>
+          <div class="armorStat">
+            <img class="armorStatIcon" src="./media/arms-icon.png" />
+            <span class="armorStatValue">-1</span>
+          </div>
+          <div class="armorStat">
+            <img class="armorStatIcon" src="./media/arms-icon.png" />
+            <span class="armorStatValue">2</span>
+          </div>
+          <div class="armorStat">
+            <img class="armorStatIcon" src="./media/arms-icon.png" />
+            <span class="armorStatValue">0</span>
+          </div>
+          <div class="armorStat">
+            <img class="armorStatIcon" src="./media/arms-icon.png" />
+            <span class="armorStatValeu">2</span>
+          </div>
+          <div class="armorStat">
+            <img class="armorStatIcon" src="./media/arms-icon.png" />
+            <span class="armorStatValue">-4</span>
+          </div>
+          <div class="armorStat">
+            <span class="armorStatFraction">3/3</span>
+            <span class="armorStatValue">Stun Resistance</span>
+          </div>
+        </div>
+      </div>
+    </dialog>
+    <section class="app" hidden>Generator</section>
+    <section class="app" hidden>Equipment Box</section>
+    <script src="mhwscript.js"></script>
+  </body>
+</html>
