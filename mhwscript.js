@@ -15,10 +15,10 @@ async function openSelection() {
 }
 
 function createArmorTab(armors) {
-  gearMenu.replaceChildren();
+  gearMenu.querySelector(".gearMenuWrapper")?.remove();
+  const gearMenuWrapper = createElement("div", "gearMenuWrapper");
+  const fragment = document.createDocumentFragment();
   armors.forEach((armor) => {
-    console.log(armor.type);
-    console.log(lastClicked);
     if (armor.type == lastClicked) {
       const armorSkills = document.createElement("div");
       armorSkills.classList.add("armorStat");
@@ -100,9 +100,12 @@ function createArmorTab(armors) {
       const armorTab = createElement("div", "armorTab");
       armorTab.append(armorTop, armorDefense);
 
-      gearMenu.append(armorTab);
+      fragment.append(armorTab);
     }
   });
+  gearMenuWrapper.append(fragment);
+
+  gearMenu.append(gearMenuWrapper);
 }
 
 async function getmhwArmors() {
@@ -132,7 +135,6 @@ let lastClicked;
 gearBtns.forEach((button) => {
   button.addEventListener("click", () => {
     lastClicked = button.id;
-    console.log(lastClicked);
     gearMenu.showModal();
     openSelection();
   });
@@ -141,4 +143,8 @@ gearBtns.forEach((button) => {
 const dialogExitBtn = document.querySelector(".dialogExit");
 dialogExitBtn.addEventListener("click", () => {
   gearMenu.close();
+});
+
+gearMenu.addEventListener("close", () => {
+  return;
 });
