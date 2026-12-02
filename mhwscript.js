@@ -2,109 +2,106 @@ const gearBtns = document.querySelectorAll(".singleTab button");
 const gearMenu = document.querySelector("dialog");
 
 async function openSelection() {
+  const cachedArmors = localStorage.getItem("mhwArmors");
+  if (cachedArmors) {
+    createArmorTab(JSON.parse(cachedArmors));
+    return;
+  }
   const mhwArmors = await getmhwArmors();
+  if (!mhwArmors) return;
+
+  localStorage.setItem("mhwArmors", JSON.stringify(mhwArmors));
   createArmorTab(mhwArmors);
 }
 
 function createArmorTab(armors) {
+  gearMenu.replaceChildren();
   armors.forEach((armor) => {
-    const armorSkills = document.createElement("div");
-    armorSkills.classList.add("armorStat");
-    armor.skills.forEach((skill) => {
-      const skillLevel = document.createElement("span");
-      skillLevel.classList.add("armorStatFraction");
-      skillLevel.textContent = skill.level;
+    console.log(armor.type);
+    console.log(lastClicked);
+    if (armor.type == lastClicked) {
+      const armorSkills = document.createElement("div");
+      armorSkills.classList.add("armorStat");
+      armor.skills.forEach((skill) => {
+        const skillLevel = createElement("span", "armorStatFraction");
+        skillLevel.textContent = skill.level;
 
-      const skillName = document.createElement("span");
-      skillName.classList.add("armorStatValue");
-      skillName.textContent = skill.skillName;
-      armorSkills.append(skillLevel, skillName);
-    });
+        const skillName = createElement("span", "armorStatValue");
+        skillName.textContent = skill.skillName;
+        armorSkills.append(skillLevel, skillName);
+      });
 
-    const armorResistances = Object.values(armor.resistances);
-    const armorResStats = armorResistances.map((res) => {
-      const armorResStat = document.createElement("div");
-      armorResStat.classList.add("armorStat");
+      const armorSkillsWrapper = createElement("div", "armorSkills");
+      armorSkillsWrapper.append(armorSkills);
 
-      const armorResIcon = document.createElement("img");
-      armorResIcon.classList.add("armorStatIcon");
-      armorResIcon.src = "./media/arms-icon.png";
+      const armorResistances = Object.values(armor.resistances);
+      const armorResStats = armorResistances.map((res) => {
+        const armorResStat = createElement("div", "armorStat");
 
-      const armorResValue = document.createElement("span");
-      armorResValue.classList.add("armorStatValue");
-      armorResValue.textContent = `${res}`;
+        const armorResIcon = createElement("img", "armorStatIcon");
+        armorResIcon.src = "./media/arms-icon.png";
 
-      armorResStat.append(armorResIcon, armorResValue);
-      return armorResStat;
-    });
+        const armorResValue = createElement("span", "armorStatValue");
+        armorResValue.textContent = `${res}`;
 
-    const armorDefenseValue = document.createElement("span");
-    armorDefenseValue.classList.add("armorStatValue");
-    armorDefenseValue.textContent = `${armor.defense.augmented} | ${armor.defense.base} | ${armor.defense.max}`;
+        armorResStat.append(armorResIcon, armorResValue);
+        return armorResStat;
+      });
 
-    const armorDefenseIcon = document.createElement("img");
-    armorDefenseIcon.classList.add("armorStatIcon");
-    armorDefenseIcon.src = "./media/arms-icon.png";
+      const armorDefenseValue = createElement("span", "armorStatValue");
+      armorDefenseValue.textContent = `${armor.defense.augmented} | ${armor.defense.base} | ${armor.defense.max}`;
 
-    const armorDefenseStat = document.createElement("div");
-    armorDefenseStat.classList.add("armorStat");
-    armorDefenseStat.append(armorDefenseIcon, armorDefenseValue);
+      const armorDefenseIcon = createElement("img", "armorStatIcon");
+      armorDefenseIcon.src = "./media/arms-icon.png";
 
-    const armorDefs = Object.values(armor.defense);
-    console.log(armorDefs);
+      const armorDefenseStat = createElement("div", "armorStat");
+      armorDefenseStat.append(armorDefenseIcon, armorDefenseValue);
 
-    const armorBottom = document.createElement("div");
-    armorBottom.classList.add("armorBottom");
-    armorBottom.append(armorDefenseStat);
-    armorResStats.forEach((stat) => {
-      armorBottom.append(stat);
-    });
-    armorBottom.append(armorSkills);
+      const armorDefense = createElement("div", "armorDefense");
+      armorDefense.append(armorDefenseStat);
+      armorResStats.forEach((stat) => {
+        armorDefense.append(stat);
+      });
+      armorDefense.append(armorSkills);
 
-    const armorRarity = document.createElement("span");
-    armorRarity.classList = "armorRarity";
-    armorRarity.textContent = `Rarity ${armor.rarity}`;
+      const armorRarity = createElement("span", "armorRarity");
+      armorRarity.textContent = `Rarity ${armor.rarity}`;
 
-    const armorType = document.createElement("span");
-    armorType.classList = "armorType";
-    armorType.textContent = armor.type;
+      const armorType = createElement("span", "armorType");
+      armorType.textContent = armor.type;
 
-    const slots = [...armor.slots];
+      const slots = [...armor.slots];
 
-    const armorTopRight = document.createElement("div");
-    armorTopRight.classList.add("armorTopRight");
-    slots.forEach((slot) => {
-      const slotImage = document.createElement("img");
-      if (slot.rank == 4) {
-        slotImage.src = "./media/decos/4-0.png";
-      } else if (slot.rank == 3) {
-        slotImage.src = "./media/decos/3-0.png";
-      } else if (slot.rank == 2) {
-        slotImage.src = "./media/decos/2-0.png";
-      } else if (slot.rank == 1) {
-        slotImage.src = "./media/decos/1-0.png";
-      }
-      armorTopRight.append(slotImage);
-    });
-    armorTopRight.append(armorType, armorRarity);
+      const armorTopRight = createElement("div", "armorTopRight");
+      slots.forEach((slot) => {
+        const slotImage = document.createElement("img");
+        if (slot.rank == 4) {
+          slotImage.src = "./media/decos/4-0.png";
+        } else if (slot.rank == 3) {
+          slotImage.src = "./media/decos/3-0.png";
+        } else if (slot.rank == 2) {
+          slotImage.src = "./media/decos/2-0.png";
+        } else if (slot.rank == 1) {
+          slotImage.src = "./media/decos/1-0.png";
+        }
+        armorTopRight.append(slotImage);
+      });
+      armorTopRight.append(armorType, armorRarity);
 
-    const armorName = document.createElement("span");
-    armorName.textContent = armor.name;
+      const armorName = createElement("span");
+      armorName.textContent = armor.name;
 
-    const armorTopLeft = document.createElement("div");
-    armorTopLeft.classList.add("armorTopLeft");
-    armorTopLeft.append(armorName);
+      const armorTopLeft = createElement("div", "armorTopLeft");
+      armorTopLeft.append(armorName);
 
-    const armorTop = document.createElement("div");
-    armorTop.classList.add("armorTop");
-    armorTop.append(armorTopLeft, armorTopRight);
+      const armorTop = createElement("div", "armorTop");
+      armorTop.append(armorTopLeft, armorTopRight);
 
-    const armorTab = document.createElement("div");
-    armorTab.classList.add("armorTab");
-    armorTab.append(armorTop, armorBottom);
+      const armorTab = createElement("div", "armorTab");
+      armorTab.append(armorTop, armorDefense);
 
-    console.dir(armorTab);
-    gearMenu.append(armorTab);
+      gearMenu.append(armorTab);
+    }
   });
 }
 
@@ -122,9 +119,22 @@ async function getmhwArmors() {
   }
 }
 
+function createElement(tag, className) {
+  const el = document.createElement(tag);
+  if (className) {
+    el.classList.add(className);
+  }
+  return el;
+}
+
+let lastClicked;
+
 gearBtns.forEach((button) => {
   button.addEventListener("click", () => {
+    lastClicked = button.id;
+    console.log(lastClicked);
     gearMenu.showModal();
+    openSelection();
   });
 });
 
@@ -132,5 +142,3 @@ const dialogExitBtn = document.querySelector(".dialogExit");
 dialogExitBtn.addEventListener("click", () => {
   gearMenu.close();
 });
-
-openSelection();

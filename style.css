@@ -234,13 +234,13 @@ details[open] .tabTop img {
   flex-flow: row nowrap;
   justify-content: space-between;
 }
-.armorBottom {
+.armorDefense {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 0.5rem;
   padding-top: 0.5rem;
 }
-.armorBottom .armorStat {
+.armorDefense .armorStat {
   display: flex;
   flex-flow: row nowrap;
   align-items: center;
