@@ -70,44 +70,44 @@
           <h2>Gear</h2>
         </div>
         <div class="singleTab">
-          <button id="weapon">
-            <img src="./media/greatSword.png" alt="" />
+          <button id="weapon" class="weapon">
+            <img src="./media/armor-icons/greatSword.png" alt="" />
             <span>Weapon</span>
           </button>
         </div>
         <div class="singleTab">
-          <button id="head">
-            <img src="./media/head-icon.png" alt="" />
+          <button id="head" class="armor">
+            <img src="./media/armor-icons/head-icon.png" alt="" />
             <span>Head</span>
           </button>
         </div>
         <div class="singleTab">
-          <button id="chest">
-            <img src="./media/chest-icon.png" alt="" />
+          <button id="chest" class="armor">
+            <img src="./media/armor-icons/chest-icon.png" alt="" />
             <span>Chest</span>
           </button>
         </div>
         <div class="singleTab">
-          <button id="gloves">
-            <img src="./media/arms-icon.png" alt="" />
+          <button id="gloves" class="armor">
+            <img src="./media/armor-icons/gloves-icon.png" alt="" />
             <span>Arms</span>
           </button>
         </div>
-        <div class="singleTab" id="waist">
-          <button id="waist">
-            <img src="./media/waist-icon.png" alt="" />
+        <div class="singleTab">
+          <button id="waist" class="armor">
+            <img src="./media/armor-icons/waist-icon.png" alt="" />
             <span>Waist</span>
           </button>
         </div>
-        <div class="singleTab" id="legs">
-          <button id="legs">
-            <img src="./media/legs-icon.png" alt="" />
+        <div class="singleTab">
+          <button id="legs" class="armor">
+            <img src="./media/armor-icons/legs-icon.png" alt="" />
             <span>Legs</span>
           </button>
         </div>
-        <div class="singleTab" id="charm">
-          <button id="charm">
-            <img src="./media/charm-icon.png" alt="" />
+        <div class="singleTab">
+          <button id="charm" class="charm">
+            <img src="./media/armor-icons/charm-icon.png" alt="" />
             <span>Charm</span>
           </button>
         </div>
@@ -189,12 +189,12 @@
       <button class="dialogExit">x</button>
       <input placeholder="Search names, skills, monster" />
       <div class="slots">
-        <button><img src="./media/head-icon.png" /></button>
-        <button><img src="./media/chest-icon.png" /></button>
-        <button><img src="./media/arms-icon.png" /></button>
-        <button><img src="./media/waist-icon.png" /></button>
-        <button><img src="./media/legs-icon.png" /></button>
-        <button><img src="./media/charm-icon.png" /></button>
+        <button><img src="./media/armor-icons/head-icon.png" /></button>
+        <button><img src="./media/armor-icons/chest-icon.png" /></button>
+        <button><img src="./media/armor-icons/gloves-icon.png" /></button>
+        <button><img src="./media/armor-icons/waist-icon.png" /></button>
+        <button><img src="./media/armor-icons/legs-icon.png" /></button>
+        <button><img src="./media/armor-icons/charm-icon.png" /></button>
       </div>
       <div class="sortButtons">
         <button id="statDef">DEF</button>
@@ -205,9 +205,76 @@
         <button id="statDragon">DRA</button>
         <button id="statSlots">SLOT</button>
       </div>
+      <ul class="itemList"></ul>
     </dialog>
     <section class="app" hidden>Generator</section>
     <section class="app" hidden>Equipment Box</section>
+    <template id="armorCardTemplate">
+      <li class="armorCard">
+        <div class="cardTop">
+          <img src="" alt="" />
+          <span class="armorTitle"></span>
+          <div class="armorDecos"></div>
+          <span class="armorType armorBadge"></span>
+          <span class="armorRarity armorBadge"></span>
+        </div>
+        <div class="armorStats">
+          <div class="armorStat defense">
+            <img
+              src="./media/res-icons/defense-icon.png"
+              class="armorStatIcon"
+            />
+            <span class="armorStatValue"></span>
+          </div>
+          <div class="armorStat fireRes">
+            <img
+              src="./media/res-icons/fire-icon.png"
+              alt="fire resistance"
+              class="armorStatIcon"
+            />
+            <span class="armorStatValue"></span>
+          </div>
+          <div class="armorStat waterRes">
+            <img
+              src="./media/res-icons/water-icon.png"
+              alt="water resistance"
+              class="armorStatIcon"
+            />
+            <span class="armorStatValue"></span>
+          </div>
+          <div class="armorStat iceRes">
+            <img
+              src="./media/res-icons/ice-icon.png"
+              alt="ice resistance"
+              class="armorStatIcon"
+            />
+            <span class="armorStatValue"></span>
+          </div>
+          <div class="armorStat thunderRes">
+            <img
+              src="./media/res-icons/thunder-icon.png"
+              alt="thunder resistance"
+              class="armorStatIcon"
+            />
+            <span class="armorStatValue"></span>
+          </div>
+          <div class="armorStat dragonRes">
+            <img
+              src="./media/res-icons/dragon-icon.png"
+              alt="dragon resistance"
+              class="armorStatIcon"
+            />
+            <span class="armorStatValue"></span>
+          </div>
+        </div>
+        <div class="armorSkills">
+          <div class="armorSkill">
+            <span class="armorSkillLevel"></span>
+            <span class="armorSkillName"></span>
+          </div>
+        </div>
+      </li>
+    </template>
     <script src="mhwscript.js"></script>
   </body>
 </html>

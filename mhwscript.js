@@ -1,150 +1,104 @@
-const gearBtns = document.querySelectorAll(".singleTab button");
-const gearMenu = document.querySelector("dialog");
+const gearSlotsButtons = document.querySelectorAll(".slots button");
+const gearButtons = document.querySelectorAll(".singleTab button");
 
-async function openSelection() {
-  const cachedArmors = localStorage.getItem("mhwArmors");
-  if (cachedArmors) {
-    createArmorTab(JSON.parse(cachedArmors));
-    return;
+const gearMenu = document.querySelector(".gearMenu");
+const gearMenuExitBtn = document.querySelector(".dialogExit");
+
+const itemList = document.querySelector(".itemList");
+const armorCardTemplate = document.querySelector("#armorCardTemplate");
+
+// pobiera wskazane dane z api mhw-db.com
+async function getData(data) {
+  const cacheKey = `mhw_${data}`;
+  const saved = localStorage.getItem(cacheKey);
+
+  if (saved) {
+    return JSON.parse(saved);
   }
-  const mhwArmors = await getmhwArmors();
-  if (!mhwArmors) return;
-
-  localStorage.setItem("mhwArmors", JSON.stringify(mhwArmors));
-  createArmorTab(mhwArmors);
-}
-
-function createArmorTab(armors) {
-  gearMenu.querySelector(".gearMenuWrapper")?.remove();
-  const gearMenuWrapper = createElement("div", "gearMenuWrapper");
-  const fragment = document.createDocumentFragment();
-  armors.forEach((armor) => {
-    if (armor.type == lastClicked) {
-      const armorSkills = document.createElement("div");
-      armorSkills.classList.add("armorStat");
-      armor.skills.forEach((skill) => {
-        const skillLevel = createElement("span", "armorStatFraction");
-        skillLevel.textContent = skill.level;
-
-        const skillName = createElement("span", "armorStatValue");
-        skillName.textContent = skill.skillName;
-        armorSkills.append(skillLevel, skillName);
-      });
-
-      const armorSkillsWrapper = createElement("div", "armorSkills");
-      armorSkillsWrapper.append(armorSkills);
-
-      const armorResistances = Object.values(armor.resistances);
-      const armorResStats = armorResistances.map((res) => {
-        const armorResStat = createElement("div", "armorStat");
-
-        const armorResIcon = createElement("img", "armorStatIcon");
-        armorResIcon.src = "./media/arms-icon.png";
-
-        const armorResValue = createElement("span", "armorStatValue");
-        armorResValue.textContent = `${res}`;
-
-        armorResStat.append(armorResIcon, armorResValue);
-        return armorResStat;
-      });
-
-      const armorDefenseValue = createElement("span", "armorStatValue");
-      armorDefenseValue.textContent = `${armor.defense.augmented} | ${armor.defense.base} | ${armor.defense.max}`;
-
-      const armorDefenseIcon = createElement("img", "armorStatIcon");
-      armorDefenseIcon.src = "./media/arms-icon.png";
-
-      const armorDefenseStat = createElement("div", "armorStat");
-      armorDefenseStat.append(armorDefenseIcon, armorDefenseValue);
-
-      const armorDefense = createElement("div", "armorDefense");
-      armorDefense.append(armorDefenseStat);
-      armorResStats.forEach((stat) => {
-        armorDefense.append(stat);
-      });
-      armorDefense.append(armorSkills);
-
-      const armorRarity = createElement("span", "armorRarity");
-      armorRarity.textContent = `Rarity ${armor.rarity}`;
-
-      const armorType = createElement("span", "armorType");
-      armorType.textContent = armor.type;
-
-      const slots = [...armor.slots];
-
-      const armorTopRight = createElement("div", "armorTopRight");
-      slots.forEach((slot) => {
-        const slotImage = document.createElement("img");
-        if (slot.rank == 4) {
-          slotImage.src = "./media/decos/4-0.png";
-        } else if (slot.rank == 3) {
-          slotImage.src = "./media/decos/3-0.png";
-        } else if (slot.rank == 2) {
-          slotImage.src = "./media/decos/2-0.png";
-        } else if (slot.rank == 1) {
-          slotImage.src = "./media/decos/1-0.png";
-        }
-        armorTopRight.append(slotImage);
-      });
-      armorTopRight.append(armorType, armorRarity);
-
-      const armorName = createElement("span");
-      armorName.textContent = armor.name;
-
-      const armorTopLeft = createElement("div", "armorTopLeft");
-      armorTopLeft.append(armorName);
-
-      const armorTop = createElement("div", "armorTop");
-      armorTop.append(armorTopLeft, armorTopRight);
-
-      const armorTab = createElement("div", "armorTab");
-      armorTab.append(armorTop, armorDefense);
-
-      fragment.append(armorTab);
-    }
-  });
-  gearMenuWrapper.append(fragment);
-
-  gearMenu.append(gearMenuWrapper);
-}
-
-async function getmhwArmors() {
-  const url = "https://mhw-db.com/armor";
+  const url = `https://mhw-db.com/${data}`;
   try {
     const response = await fetch(url);
     if (!response.ok) {
-      throw new Error(`Response status ${response.status}`);
+      throw new Error(`Response status: ${response.status}`);
     }
     const result = await response.json();
+    localStorage.setItem(cacheKey, JSON.stringify(result));
     return result;
   } catch (error) {
     console.error(error.message);
   }
 }
 
-function createElement(tag, className) {
-  const el = document.createElement(tag);
-  if (className) {
-    el.classList.add(className);
+//funkcja renderująca Karty
+async function renderCards() {
+  const fragment = document.createDocumentFragment();
+  const armorData = await getData("armor");
+  if (lastClickedClass === "armor") {
+    armorData.forEach((armor) => {
+      if (armor.type === lastClickedGearId) {
+        fragment.appendChild(createArmorCard(armor));
+      }
+    });
+    itemList.replaceChildren(fragment);
+  } else {
+    itemList.replaceChildren();
   }
-  return el;
 }
 
-let lastClicked;
+//funkcja tworzaca pojedyńczą karte i dobijająca ją
+function createArmorCard(armorData) {
+  console.log(armorData);
+  const clone = armorCardTemplate.content.cloneNode(true);
+  clone.querySelector(".cardTop img").src =
+    `./media/armor-icons/${armorData.type}-icon.png`;
+  clone.querySelector(".armorTitle").textContent = armorData.name;
+  const armorDecos = clone.querySelector(".armorDecos");
+  armorData.slots.forEach((slot) => {
+    const armorDeco = document.createElement("img");
+    armorDeco.src = `./media/decos/${slot.rank}-0.png`;
+    armorDecos.append(armorDeco);
+  });
+  clone.querySelector(".armorType").textContent =
+    armorData.type.charAt(0).toUpperCase() + armorData.type.slice(1);
+  clone.querySelector(".armorRarity").textContent =
+    `Rarity ${armorData.rarity}`;
+  clone.querySelector(".armorStatValue").textContent = Object.values(
+    armorData.defense,
+  ).join(" | ");
+  Object.entries(armorData.resistances).forEach(([type, value]) => {
+    clone.querySelector(`.${type}Res span`).textContent = value;
+  });
+  const skills = armorData.skills;
+  console.log(skills);
+  const skillTemplate = clone.querySelector(".armorSkill");
+  clone.querySelector(".armorSkills").replaceChildren();
+  skills.forEach((skill) => {
+    const skillClone = skillTemplate.cloneNode(true);
+    skillClone.querySelector(".armorSkillLevel").textContent = skill.level;
+    skillClone.querySelector(".armorSkillName").textContent = skill.skillName;
+    clone.querySelector(".armorSkills").append(skillClone);
+  });
+  return clone;
+}
 
-gearBtns.forEach((button) => {
+//testowo kazdy przycisk z filtrów generuje karte
+gearSlotsButtons.forEach((button) => {});
+
+// otwiera gearMenu przy wcisnieciu dowolnego przycisku gear
+// i zapisuje jego CSS id i klase
+// i uruchamia funkcje renderu kart
+let lastClickedGearId;
+let lastClickedClass;
+gearButtons.forEach((button) => {
   button.addEventListener("click", () => {
-    lastClicked = button.id;
     gearMenu.showModal();
-    openSelection();
+    lastClickedGearId = button.id;
+    lastClickedClass = button.className;
+    renderCards();
   });
 });
 
-const dialogExitBtn = document.querySelector(".dialogExit");
-dialogExitBtn.addEventListener("click", () => {
+//zamyka gearMenu przyciskiem x
+gearMenuExitBtn.addEventListener("click", () => {
   gearMenu.close();
-});
-
-gearMenu.addEventListener("close", () => {
-  return;
 });

@@ -221,44 +221,78 @@ details[open] .tabTop img {
   border: none;
   color: white;
 }
-.armorTab {
-  width: 100%;
-  background: #333;
+.armorCard {
+  background: #222;
   padding: 0.5rem;
-  border: 2px solid #555;
-  border-radius: 1rem;
   margin-bottom: 0.5rem;
-  content-visibility: auto;
 }
-.armorTop {
+.cardTop {
+  margin-bottom: 0.5rem;
   display: flex;
-  flex-flow: row nowrap;
-  justify-content: space-between;
-}
-.armorDefense {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 0.5rem;
-  padding-top: 0.5rem;
-}
-.armorDefense .armorStat {
-  display: flex;
-  flex-flow: row nowrap;
   align-items: center;
-  gap: 5px;
+  gap: 0.5rem;
+  justify-content: flex-end;
+  min-height: 1.5rem;
+}
+.cardTop img {
+  width: 2rem;
+}
+.armorBadge {
+  background: #111;
+  padding: 0.3rem 0.5rem 0.3rem 0.5rem;
+  border-radius: 1rem;
+}
+.armorTitle {
+  margin-right: auto;
+  background: none;
+}
+.armorDecos img {
+  width: 1.5rem;
+}
+.armorStats {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 0.25rem;
+  margin-bottom: 0.25rem;
+  border-radius: 0.5rem;
+}
+.armorStat {
+  display: grid;
+  align-items: center;
+  grid-template-columns: 2rem 1fr;
+  height: 2rem;
+  background: #111;
+  border-radius: 0.25rem;
 }
 .armorStatIcon {
-  background: #222;
-  height: 1.8rem;
+  height: 2rem;
   padding: 0.25rem;
-}
-.armorStatFraction {
-  background: #222;
-  height: 1.8rem;
-  padding: 0.25rem;
+  border-right: 3px solid #222;
 }
 .armorStatValue {
-  background: #222;
   width: 100%;
+  text-align: center;
+}
+.armorSkills {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.25rem;
+  border-radius: 0.5rem;
+}
+.armorSkill {
+  display: grid;
+  align-items: center;
+  grid-template-columns: 3rem 1fr;
+  min-height: 2rem;
+  background: #111;
+  border-radius: 0.25rem;
+}
+.armorSkillLevel {
+  text-align: center;
   padding: 0.25rem;
+  min-height: 2rem;
+  border-right: 3px solid #222;
+}
+.armorSkillName {
+  text-align: center;
 }
